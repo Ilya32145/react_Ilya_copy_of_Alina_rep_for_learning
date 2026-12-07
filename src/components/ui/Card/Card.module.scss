@@ -3,7 +3,7 @@
 .root {
   display: flex;
   overflow: hidden;
-  width: 200px;
+  width: var(--card-width, 100%);
   box-sizing: border-box;
   border: 1px solid $primary;
   border-radius: $radius-md;
@@ -24,6 +24,7 @@
 }
 
 .vertical {
+  --card-width: 240px;
   flex-direction: column;
 
   .media {
@@ -33,6 +34,7 @@
 }
 
 .horizontal {
+  --card-width: 480px;
   flex-direction: row;
 
   .media {

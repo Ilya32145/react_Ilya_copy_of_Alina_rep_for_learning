@@ -21,7 +21,7 @@ export default function Home() {
       <Card
         title="Оплата"
         image="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdBY4Rsp8fgG-XmdQCviqtCaqCd1uBRP_GbKBVPmsu5A&s=10"
-        variant="vertical"
+        variant="horizantal"
         actions={<Button>Подробнее</Button>}
       >
         Оплатите товар здесь
