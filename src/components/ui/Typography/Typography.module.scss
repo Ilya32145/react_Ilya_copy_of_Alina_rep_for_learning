@@ -1,0 +1,61 @@
+@use '../../../styles/variables' as v;
+
+// базовые стили, общие для всех вариантов
+.root {
+  color: v.$primary;
+  margin: 0;
+  font-family: v.$font-sans;
+  line-height: v.$leading-tight;
+}
+
+// заголовки
+.h1 {
+  font-size: v.$text-3xl;
+  font-weight: v.$font-bold;
+}
+
+.h2 {
+  font-size: v.$text-2xl;
+  font-weight: v.$font-semibold;
+}
+
+.h3 {
+  font-size: v.$text-xl;
+  font-weight: v.$font-semibold;
+}
+
+.h4 {
+  font-size: v.$text-lg;
+  font-weight: v.$font-semibold;
+}
+
+// подзаголовки
+.subtitle1 {
+  font-size: v.$text-md;
+  font-weight: v.$font-medium;
+}
+
+.subtitle2 {
+  font-size: v.$text-sm;
+  font-weight: v.$font-medium;
+}
+
+// подписи
+.caption1 {
+  font-size: v.$text-xs;
+  font-weight: v.$font-regular;
+}
+
+.caption2 {
+  font-size: v.$text-2xs;
+  font-weight: v.$font-regular;
+}
+
+// метка (капсом, с разрядкой)
+.label {
+  font-size: v.$text-xl;
+  font-weight: v.$font-regular;
+  line-height: v.$leading-loose;
+  letter-spacing: v.$tracking-wide;
+  text-transform: uppercase;
+}

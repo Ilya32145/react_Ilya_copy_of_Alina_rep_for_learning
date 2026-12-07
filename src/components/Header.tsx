@@ -1,10 +1,11 @@
 import { NavLink } from 'react-router-dom';
 import { useAuth } from '../app/AuthContext';
 import { Dropdown } from './ui/DropDown';
-import { AlignLeftOutlined } from '@ant-design/icons';
+import { AlignLeftOutlined, ShoppingFilled } from '@ant-design/icons';
 import { Icon } from './ui/Icon';
-import { Text } from './ui/Text';
 import Button from './ui';
+import Typography from './ui/Typography';
+import { Avatar } from './ui/Avatar';
 
 export function Header() {
   const { logout } = useAuth();
@@ -33,19 +34,21 @@ export function Header() {
         />
 
         <NavLink to="/">
-          <Text variant="body">Home</Text>
+          <Typography>Home</Typography>
         </NavLink>
 
         <NavLink to="/about">
-          <Text variant="body">Collections</Text>
+          <Typography>Collections</Typography>
         </NavLink>
       </nav>
 
       {/* Правая часть */}
       <Icon src="/diamond.png" size={60} />
-      <Button variant="primary" size="md">
-        Выйти
-      </Button>
+      <div style={{ display: 'flex' }}>
+        <Button shape="circle" icon={<ShoppingFilled />} />
+        <Button shape="round">Cart</Button>
+      </div>
+      <Avatar />
     </header>
   );
 }
