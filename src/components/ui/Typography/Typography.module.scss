@@ -3,7 +3,7 @@
 // базовые стили, общие для всех вариантов
 .root {
   color: v.$primary;
-  margin: 0;
+  margin: v.$space-0;
   font-family: v.$font-sans;
   line-height: v.$leading-tight;
 }

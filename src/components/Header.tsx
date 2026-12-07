@@ -3,7 +3,7 @@ import { useAuth } from '../app/AuthContext';
 import { Dropdown } from './ui/DropDown';
 import { AlignLeftOutlined, ShoppingFilled } from '@ant-design/icons';
 import { Icon } from './ui/Icon';
-import Button from './ui';
+import { Button } from './ui';
 import Typography from './ui/Typography';
 import { Avatar } from './ui/Avatar';
 

@@ -1,0 +1,70 @@
+@use '../../../styles/variables' as v;
+
+.root {
+  display: flex;
+  overflow: hidden;
+  width: 200px;
+  box-sizing: border-box;
+  border: 1px solid v.$primary;
+  border-radius: v.$radius-md;
+  background: v.$secondary-bg;
+  color: v.$text;
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: v.$space-2;
+  min-width: 0;
+  padding: v.$space-4;
+}
+
+.vertical {
+  flex-direction: column;
+
+  .media {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+  }
+}
+
+.horizontal {
+  flex-direction: row;
+
+  .media {
+    flex: 0 0 var(--card-media-width, 40%);
+    max-width: var(--card-media-width, 40%);
+  }
+}
+
+.media {
+  overflow: hidden;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.title {
+  margin: v.$space-0;
+  font-size: v.$text-xs;
+  font-weight: v.$font-medium;
+  line-height: v.$leading-tight;
+}
+
+.content {
+  flex: 1;
+}
+
+.actions {
+  display: flex;
+  gap: v.$space-2;
+  margin-top: auto;
+}

@@ -1,4 +1,4 @@
-import type { ButtonHTMLAttributes, CSSProperties, ReactNode } from 'react';
+import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import styles from './Button.module.scss';
 
 type Variant = 'primary' | 'secondary' | 'outline' | 'text';
@@ -27,11 +27,9 @@ const Button = ({
   loading = false,
   fullWidth = false,
   icon,
-  color,
   type = 'button',
   disabled = false,
   className,
-  style,
   ...rest
 }: ButtonProps) => {
   const classes = cx(
@@ -46,13 +44,7 @@ const Button = ({
   );
 
   return (
-    <button
-      type={type}
-      className={classes}
-      disabled={disabled || loading}
-      style={{ ...(color ? ({ '--btn-color': color } as CSSProperties) : null), ...style }}
-      {...rest}
-    >
+    <button type={type} className={classes} disabled={disabled || loading} {...rest}>
       {loading ? <span className={styles.spinner} aria-hidden /> : icon}
       {children}
     </button>

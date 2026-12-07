@@ -8,15 +8,15 @@ $radius: 6px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: v.$space-2;
 
-  padding: 8px 16px;
+  padding: v.$space-2 v.$space-4;
   border: 1px solid transparent;
   border-radius: $radius;
 
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.4;
+  font-size: v.$text-sm;
+  font-weight: v.$font-medium;
+  line-height: v.$leading-tight;
   cursor: pointer;
 
   transition: opacity 0.2s;
@@ -34,12 +34,12 @@ $radius: 6px;
 // варианты
 .primary {
   background: var(--btn-color);
-  color: #fff;
+  color: v.$on-primary;
 }
 
 .secondary {
-  background: #f0f0f0;
-  color: #333;
+  background: v.$on-primary;
+  color: var(--btn-color);
 }
 
 .outline {
@@ -55,30 +55,30 @@ $radius: 6px;
 
 // размеры
 .sm {
-  padding: 4px 12px;
-  font-size: 12px;
+  padding: v.$space-3;
+  font-size: v.$text-xs;
 }
 
 .md {
-  padding: 8px 16px;
-  font-size: 14px;
+  padding: v.$space-2 v.$space-4;
+  font-size: v.$text-sm;
 }
 
 .lg {
-  padding: 12px 24px;
-  font-size: 16px;
+  padding: v.$space-3 v.$space-6;
+  font-size: v.$text-lg;
 }
 
 // формы
 .circle {
   width: 40px;
   height: 40px;
-  padding: 0;
-  border-radius: 50%;
+  padding: v.$space-0;
+  border-radius: v.$radius-circle;
 }
 
 .round {
-  border-radius: 999px;
+  border-radius: v.$radius-full;
 }
 
 // модификаторы
@@ -100,7 +100,7 @@ $radius: 6px;
   height: 1em;
   border: 2px solid currentColor;
   border-right-color: transparent;
-  border-radius: 50%;
+  border-radius: v.$radius-circle;
   animation: spin 0.7s linear infinite;
 }
 
