@@ -6,7 +6,6 @@ type Variant =
 
 export type TypographyProps = {
   variant?: Variant;
-  color?: string;
   children: ReactNode;
 } & HTMLAttributes<HTMLElement>;
 
@@ -25,22 +24,11 @@ const tags: Record<Variant, ElementType> = {
 
 const cx = (...parts: Array<string | false | undefined>) => parts.filter(Boolean).join(' ');
 
-const Typography = ({
-  variant = 'subtitle1',
-  color,
-  children,
-  className,
-  style,
-  ...rest
-}: TypographyProps) => {
+const Typography = ({ variant = 'subtitle1', children, className, ...rest }: TypographyProps) => {
   const Tag = tags[variant];
 
   return (
-    <Tag
-      className={cx(styles.root, styles[variant], className)}
-      style={{ color, ...style }}
-      {...rest}
-    >
+    <Tag className={cx(styles.root, styles[variant], className)} {...rest}>
       {children}
     </Tag>
   );
