@@ -1,0 +1,72 @@
+@use '../../../styles/variables' as *;
+
+.root {
+  display: flex;
+  overflow: hidden;
+  width: var(--card-width, 100%);
+  box-sizing: border-box;
+  border: 1px solid $primary;
+  border-radius: $radius-md;
+  background: $secondary-bg;
+  color: $text;
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: $space-2;
+  min-width: 0;
+  padding: $space-4;
+}
+
+.vertical {
+  --card-width: 240px;
+  flex-direction: column;
+
+  .media {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+  }
+}
+
+.horizontal {
+  --card-width: 480px;
+  flex-direction: row;
+
+  .media {
+    flex: 0 0 var(--card-media-width, 40%);
+    max-width: var(--card-media-width, 40%);
+  }
+}
+
+.media {
+  overflow: hidden;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.title {
+  margin: $space-0;
+  font-size: $text-xs;
+  font-weight: $font-medium;
+  line-height: $leading-tight;
+}
+
+.content {
+  flex: 1;
+}
+
+.actions {
+  display: flex;
+  gap: $space-2;
+  margin-top: auto;
+}

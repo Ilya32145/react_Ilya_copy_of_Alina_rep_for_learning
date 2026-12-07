@@ -1,4 +1,110 @@
-//  тут будут базовые стили кнопки
-.root {
+@use '../../../styles/variables' as *;
 
+// базовые стили, общие для всех кнопок
+.root {
+  --btn-color: #{$primary};
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+
+  padding: $space-2 $space-4;
+  border: 1px solid transparent;
+  border-radius: $radius-sm;
+
+  font-size: $text-sm;
+  font-weight: $font-medium;
+  line-height: $leading-tight;
+  cursor: pointer;
+
+  transition: opacity 0.2s;
+
+  &:hover:not(:disabled) {
+    opacity: 0.85;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+// варианты
+.primary {
+  background: var(--btn-color);
+  color: $on-primary;
+}
+
+.secondary {
+  background: $on-primary;
+  color: var(--btn-color);
+}
+
+.outline {
+  background: transparent;
+  color: var(--btn-color);
+  border-color: var(--btn-color);
+}
+
+.text {
+  background: transparent;
+  color: var(--btn-color);
+}
+
+// размеры
+.sm {
+  padding: $space-3;
+  font-size: $text-xs;
+}
+
+.md {
+  padding: $space-2 $space-4;
+  font-size: $text-sm;
+}
+
+.lg {
+  padding: $space-3 $space-6;
+  font-size: $text-lg;
+}
+
+// формы
+.circle {
+  width: 40px;
+  height: 40px;
+  padding: $space-0;
+  border-radius: $radius-circle;
+}
+
+.round {
+  border-radius: $radius-circle;
+}
+
+// модификаторы
+.danger {
+  --btn-color: #{$danger};
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+.loading {
+  cursor: progress;
+}
+
+// спиннер загрузки
+.spinner {
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: $radius-circle;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
