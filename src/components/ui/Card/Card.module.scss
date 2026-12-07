@@ -1,14 +1,14 @@
-@use '../../../styles/variables' as v;
+@use '../../../styles/variables' as *;
 
 .root {
   display: flex;
   overflow: hidden;
   width: 200px;
   box-sizing: border-box;
-  border: 1px solid v.$primary;
-  border-radius: v.$radius-md;
-  background: v.$secondary-bg;
-  color: v.$text;
+  border: 1px solid $primary;
+  border-radius: $radius-md;
+  background: $secondary-bg;
+  color: $text;
   transition:
     box-shadow 0.2s ease,
     transform 0.2s ease;
@@ -18,9 +18,9 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: v.$space-2;
+  gap: $space-2;
   min-width: 0;
-  padding: v.$space-4;
+  padding: $space-4;
 }
 
 .vertical {
@@ -53,10 +53,10 @@
 }
 
 .title {
-  margin: v.$space-0;
-  font-size: v.$text-xs;
-  font-weight: v.$font-medium;
-  line-height: v.$leading-tight;
+  margin: $space-0;
+  font-size: $text-xs;
+  font-weight: $font-medium;
+  line-height: $leading-tight;
 }
 
 .content {
@@ -65,6 +65,6 @@
 
 .actions {
   display: flex;
-  gap: v.$space-2;
+  gap: $space-2;
   margin-top: auto;
 }
