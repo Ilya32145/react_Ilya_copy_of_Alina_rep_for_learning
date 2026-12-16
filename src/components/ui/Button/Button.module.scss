@@ -2,8 +2,6 @@
 
 // базовые стили, общие для всех кнопок
 .root {
-  --btn-color: #{$primary};
-
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -32,24 +30,24 @@
 
 // варианты
 .primary {
-  background: var(--btn-color);
+  background: $primary;
   color: $on-primary;
 }
 
 .secondary {
   background: $on-primary;
-  color: var(--btn-color);
+  color: $primary;
 }
 
 .outline {
   background: transparent;
-  color: var(--btn-color);
-  border-color: var(--btn-color);
+  color: $primary;
+  border-color: $primary;
 }
 
 .text {
   background: transparent;
-  color: var(--btn-color);
+  color: $primary;
 }
 
 // размеры
@@ -77,12 +75,13 @@
 }
 
 .round {
-  border-radius: $radius-circle;
+  border-radius: $radius-lg;
 }
 
 // модификаторы
 .danger {
-  --btn-color: #{$danger};
+  color: $on-primary;
+  background: $danger;
 }
 
 .fullWidth {

@@ -1,6 +1,6 @@
 import type { FormProps } from 'antd';
 import { Button, Checkbox, Form, Input } from 'antd';
-import type { User } from '../../shared/types/User';
+import type { Credentials } from '../../shared/types/User';
 
 export type FieldType = {
   username?: string;
@@ -9,7 +9,7 @@ export type FieldType = {
 };
 
 type Props = {
-  onLogin: (u: User, remember: boolean) => void;
+  onLogin: (creds: Credentials, remember: boolean) => void | Promise<void>;
   isRegister?: boolean;
 };
 

@@ -1,3 +1,4 @@
+import clsx from 'clsx';
 import type { ElementType, HTMLAttributes, ReactNode } from 'react';
 import styles from './Typography.module.scss';
 
@@ -22,13 +23,11 @@ const tags: Record<Variant, ElementType> = {
   label: 'span',
 };
 
-const cx = (...parts: Array<string | false | undefined>) => parts.filter(Boolean).join(' ');
-
 const Typography = ({ variant = 'subtitle1', children, className, ...rest }: TypographyProps) => {
   const Tag = tags[variant];
 
   return (
-    <Tag className={cx(styles.root, styles[variant], className)} {...rest}>
+    <Tag className={clsx(styles.root, styles[variant], className)} {...rest}>
       {children}
     </Tag>
   );

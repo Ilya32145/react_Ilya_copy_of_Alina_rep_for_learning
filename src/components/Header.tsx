@@ -4,7 +4,7 @@ import { Dropdown } from './ui/DropDown';
 import { AlignLeftOutlined, ShoppingFilled } from '@ant-design/icons';
 import { Icon } from './ui/Icon';
 import { Button } from './ui';
-import Typography from './ui/Typography';
+import { Typography } from './ui';
 import { Avatar } from './ui/Avatar';
 
 export function Header() {

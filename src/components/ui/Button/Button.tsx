@@ -1,3 +1,4 @@
+import clsx from 'clsx';
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import styles from './Button.module.scss';
 
@@ -5,7 +6,7 @@ type Variant = 'primary' | 'secondary' | 'outline' | 'text';
 type Size = 'sm' | 'md' | 'lg';
 type Shape = 'default' | 'circle' | 'round';
 
-export type ButtonProps = {
+type ButtonProps = {
   variant?: Variant;
   size?: Size;
   shape?: Shape;
@@ -15,8 +16,6 @@ export type ButtonProps = {
   icon?: ReactNode;
   color?: string;
 } & ButtonHTMLAttributes<HTMLButtonElement>;
-
-const cx = (...parts: Array<string | false | undefined>) => parts.filter(Boolean).join(' ');
 
 const Button = ({
   children,
@@ -32,7 +31,7 @@ const Button = ({
   className,
   ...rest
 }: ButtonProps) => {
-  const classes = cx(
+  const classes = clsx(
     styles.root,
     styles[variant],
     styles[size],

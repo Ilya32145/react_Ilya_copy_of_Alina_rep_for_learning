@@ -1,3 +1,4 @@
+import clsx from 'clsx';
 import type { HTMLAttributes, ReactNode } from 'react';
 import styles from './Card.module.scss';
 
@@ -11,8 +12,6 @@ export type CardProps = {
   actions?: ReactNode;
 } & Omit<HTMLAttributes<HTMLDivElement>, 'title'>;
 
-const cx = (...parts: Array<string | false | undefined>) => parts.filter(Boolean).join(' ');
-
 const Card = ({
   title,
   image,
@@ -22,7 +21,7 @@ const Card = ({
   className,
   ...rest
 }: CardProps) => (
-  <div className={cx(styles.root, styles[variant], className)} {...rest}>
+  <div className={clsx(styles.root, styles[variant], className)} {...rest}>
     {image && (
       <div className={styles.media}>
         <img className={styles.image} src={image} alt={title} />
