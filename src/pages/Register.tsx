@@ -2,14 +2,14 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { SignUpMenu } from '../components/forms/SignUpMenu';
 import { useAuth } from '../app/AuthContext';
-import type { User } from '../shared/types/User';
+import type { Credentials } from '../shared/types/User';
 
 export default function Register() {
   const { register } = useAuth();
   const navigate = useNavigate();
   const [error, setError] = useState<string | null>(null);
 
-  const onRegister = async (u: User) => {
+  const onRegister = async (u: Credentials) => {
     const err = await register(u);
     if (err) setError(err);
     else navigate('/login');

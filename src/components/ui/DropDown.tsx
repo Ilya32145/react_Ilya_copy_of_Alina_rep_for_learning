@@ -18,7 +18,7 @@ export type DropdownProps = {
   onSelect?: (key: string) => void; // вызывается при выборе пункта
   trigger?: 'click' | 'hover'; // открывать по клику или по наведению
   placement?: 'bottomLeft' | 'bottomRight' | 'topLeft' | 'topRight';
-  // ButtonProps должны существовать только в рамках компонента  Button
+  // ButtonProps должны существовать только в рамках компонента Button
   variant?: ButtonProps['variant']; // вид кнопки
   size?: ButtonProps['size'];
   disabled?: boolean;

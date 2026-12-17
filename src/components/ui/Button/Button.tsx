@@ -1,10 +1,12 @@
-import type { ButtonHTMLAttributes, CSSProperties, ReactNode } from 'react';
+import clsx from 'clsx';
+import type { ButtonHTMLAttributes, ReactNode } from 'react';
+import styles from './Button.module.scss';
 
 type Variant = 'primary' | 'secondary' | 'outline' | 'text';
 type Size = 'sm' | 'md' | 'lg';
 type Shape = 'default' | 'circle' | 'round';
 
-export type ButtonProps = {
+type ButtonProps = {
   variant?: Variant;
   size?: Size;
   shape?: Shape;
@@ -15,8 +17,6 @@ export type ButtonProps = {
   color?: string;
 } & ButtonHTMLAttributes<HTMLButtonElement>;
 
-const cx = (...parts: Array<string | false | undefined>) => parts.filter(Boolean).join(' ');
-
 const Button = ({
   children,
   variant = 'primary',
@@ -26,33 +26,25 @@ const Button = ({
   loading = false,
   fullWidth = false,
   icon,
-  color,
   type = 'button',
   disabled = false,
   className,
-  style,
   ...rest
 }: ButtonProps) => {
-  const classes = cx(
-    'btn',
-    `btn--${variant}`,
-    `btn--${size}`,
-    shape !== 'default' && `btn--${shape}`,
-    danger && 'btn--danger',
-    fullWidth && 'btn--full-width',
-    loading && 'btn--loading',
+  const classes = clsx(
+    styles.root,
+    styles[variant],
+    styles[size],
+    shape !== 'default' && styles[shape],
+    danger && styles.danger,
+    fullWidth && styles.fullWidth,
+    loading && styles.loading,
     className,
   );
 
   return (
-    <button
-      type={type}
-      className={classes}
-      disabled={disabled || loading}
-      style={{ ...(color ? ({ '--btn-color': color } as CSSProperties) : null), ...style }}
-      {...rest}
-    >
-      {loading ? <span className="btn__spinner" aria-hidden /> : icon}
+    <button type={type} className={classes} disabled={disabled || loading} {...rest}>
+      {loading ? <span className={styles.spinner} aria-hidden /> : icon}
       {children}
     </button>
   );
