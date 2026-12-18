@@ -1,0 +1,26 @@
+@use '../../../styles/variables' as *;
+.root {
+  display: inline-block;
+  border: 2px solid $secondary-bg;
+  border-top-color: $primary;
+  border-radius: $radius-circle;
+  animation: spin 0.7s linear infinite;
+}
+.sm {
+  width: $space-4;
+  height: $space-4;
+}
+.md {
+  width: $space-6;
+  height: $space-6;
+}
+.lg {
+  width: 36px;
+  height: 36px;
+  border-width: 3px;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import type { ElementType, HTMLAttributes, ReactNode } from 'react';
+import type { ElementType, HTMLAttributes } from 'react';
 import styles from './Typography.module.scss';
 
 type Variant =
@@ -7,10 +7,10 @@ type Variant =
 
 export type TypographyProps = {
   variant?: Variant;
-  children: ReactNode;
-} & HTMLAttributes<HTMLElement>;
+  text: string;
+  as?: ElementType;
+} & Omit<HTMLAttributes<HTMLElement>, 'children'>;
 
-// какой html-тег рендерить для каждого варианта
 const tags: Record<Variant, ElementType> = {
   h1: 'h1',
   h2: 'h2',
@@ -23,12 +23,12 @@ const tags: Record<Variant, ElementType> = {
   label: 'span',
 };
 
-const Typography = ({ variant = 'subtitle1', children, className, ...rest }: TypographyProps) => {
-  const Tag = tags[variant];
+const Typography = ({ variant = 'subtitle1', text, as, className, ...rest }: TypographyProps) => {
+  const Tag = as ?? tags[variant];
 
   return (
     <Tag className={clsx(styles.root, styles[variant], className)} {...rest}>
-      {children}
+      {text}
     </Tag>
   );
 };

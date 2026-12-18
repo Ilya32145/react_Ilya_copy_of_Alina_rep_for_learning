@@ -7,3 +7,4 @@ export { default as Card } from './Card';
 export { Carousel } from './Carousel';
 export { uiTheme } from './theme';
 export { default as Typography } from './Typography';
+export { default as DropDown } from './DropDown';

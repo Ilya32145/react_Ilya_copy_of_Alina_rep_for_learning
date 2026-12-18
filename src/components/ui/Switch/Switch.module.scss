@@ -1,0 +1,47 @@
+@use '../../../styles/variables' as *;
+.root {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  cursor: pointer;
+  color: $text;
+  font-family: $font-sans;
+  font-size: $text-sm;
+}
+.input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  &:checked + .track {
+    background: $primary;
+  }
+  &:checked + .track .thumb {
+    transform: translateX(16px);
+  }
+  &:focus-visible + .track {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+  }
+  &:disabled + .track {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+.track {
+  width: 36px;
+  height: 20px;
+  padding: 2px;
+  box-sizing: border-box;
+  border-radius: $radius-lg;
+  background: $secondary-bg;
+  transition: background 0.2s;
+}
+.thumb {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: $radius-circle;
+  background: $on-primary;
+  transition: transform 0.2s;
+}
