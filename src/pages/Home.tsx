@@ -7,13 +7,13 @@ export default function Home() {
     <>
       <nav style={{ display: 'flex', flexDirection: 'column', width: '1px' }}>
         <NavLink to="/man">
-          <Typography variant="label">MAN</Typography>
+          <Typography variant="label" text="MAN"></Typography>
         </NavLink>
         <NavLink to="/woman">
-          <Typography variant="label">WOMAN</Typography>
+          <Typography variant="label" text="WOMAN"></Typography>
         </NavLink>
         <NavLink to="/kids">
-          <Typography variant="label">KIDS</Typography>
+          <Typography variant="label" text="KIDS"></Typography>
         </NavLink>
       </nav>
       <Input />

@@ -1,0 +1,42 @@
+@use '../../../styles/variables' as *;
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+}
+.fullWidth {
+  width: 100%;
+}
+.label {
+  font-family: $font-sans;
+  font-size: $text-sm;
+  color: $text;
+}
+.root {
+  width: 100%;
+  box-sizing: border-box;
+  padding: $space-2 $space-3;
+  border: 1px solid $secondary-text;
+  border-radius: $radius-sm;
+  background: $bg;
+  color: $text;
+  font-family: $font-sans;
+  font-size: $text-md;
+  outline: none;
+  transition: border-color 0.2s;
+  &:focus {
+    border-color: $primary;
+  }
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+.error {
+  border-color: $danger;
+}
+.errorText {
+  color: $danger;
+  font-family: $font-sans;
+  font-size: $text-xs;
+}

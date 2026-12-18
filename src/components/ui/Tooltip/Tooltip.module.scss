@@ -1,0 +1,46 @@
+@use '../../../styles/variables' as *;
+.root {
+  position: relative;
+  display: inline-flex;
+}
+.content {
+  position: absolute;
+  z-index: 10;
+  width: max-content;
+  max-width: 220px;
+  padding: $space-2 $space-3;
+  border-radius: $radius-sm;
+  background: $primary;
+  color: $on-primary;
+  font-family: $font-sans;
+  font-size: $text-xs;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.15s;
+  .root:hover &,
+  .root:focus-within & {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+.top .content {
+  bottom: calc(100% + $space-2);
+  left: 50%;
+  transform: translateX(-50%);
+}
+.bottom .content {
+  top: calc(100% + $space-2);
+  left: 50%;
+  transform: translateX(-50%);
+}
+.left .content {
+  right: calc(100% + $space-2);
+  top: 50%;
+  transform: translateY(-50%);
+}
+.right .content {
+  left: calc(100% + $space-2);
+  top: 50%;
+  transform: translateY(-50%);
+}
