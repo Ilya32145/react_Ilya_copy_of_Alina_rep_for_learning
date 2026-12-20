@@ -2,7 +2,6 @@ import { NavLink } from 'react-router-dom';
 import { useAuth } from '../app/AuthContext';
 import Dropdown from './ui/DropDown';
 import { AlignLeftOutlined, ShoppingFilled } from '@ant-design/icons';
-import { Icon } from './ui/Icon';
 import { Button } from './ui';
 import { Typography } from './ui';
 import { Avatar } from './ui/Avatar';
@@ -44,7 +43,6 @@ export function Header() {
       </nav>
 
       {/* Правая часть */}
-      <Icon src="/diamond.png" size={60} />
       <div style={{ display: 'flex', gap: '50px' }}>
         <div style={{ display: 'flex' }}>
           <Button shape="circle" icon={<ShoppingFilled />} />
