@@ -1,0 +1,12 @@
+@use './variables' as *;
+
+body {
+  font-family: $font-sans;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
