@@ -2,32 +2,22 @@ import clsx from 'clsx';
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import styles from './Button.module.scss';
 
-type Variant = 'primary' | 'secondary' | 'outline' | 'text';
-type Size = 'sm' | 'md' | 'lg';
-type Shape = 'default' | 'circle' | 'round';
-
 type ButtonProps = {
-  variant?: Variant;
-  size?: Size;
-  shape?: Shape;
-  danger?: boolean;
-  loading?: boolean;
-  fullWidth?: boolean;
-  icon?: ReactNode;
-  color?: string;
+  variant?: 'primary' | 'outline' | 'text';
+  size?: 'giant' | 'large' | 'medium' | 'small' | 'tiny';
+  iconLeft?: ReactNode;
+  iconRight?: ReactNode;
+  iconOnly?: boolean; // квадратная кнопка только с иконкой, иконку передай в children
 } & ButtonHTMLAttributes<HTMLButtonElement>;
 
 const Button = ({
   children,
   variant = 'primary',
-  size = 'md',
-  shape = 'default',
-  danger = false,
-  loading = false,
-  fullWidth = false,
-  icon,
+  size = 'medium',
+  iconLeft,
+  iconRight,
+  iconOnly = false,
   type = 'button',
-  disabled = false,
   className,
   ...rest
 }: ButtonProps) => {
@@ -35,17 +25,15 @@ const Button = ({
     styles.root,
     styles[variant],
     styles[size],
-    shape !== 'default' && styles[shape],
-    danger && styles.danger,
-    fullWidth && styles.fullWidth,
-    loading && styles.loading,
+    iconOnly && styles.iconOnly,
     className,
   );
 
   return (
-    <button type={type} className={classes} disabled={disabled || loading} {...rest}>
-      {loading ? <span className={styles.spinner} aria-hidden /> : icon}
+    <button type={type} className={classes} {...rest}>
+      {iconLeft}
       {children}
+      {iconRight}
     </button>
   );
 };

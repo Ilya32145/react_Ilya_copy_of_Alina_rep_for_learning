@@ -1,0 +1,48 @@
+@use '../../../styles/variables' as *;
+.root {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  cursor: pointer;
+  color: $text;
+  font-family: $font-sans;
+  font-size: $text-sm;
+}
+.input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  &:checked + .circle {
+    border-color: $primary;
+  }
+  &:checked + .circle::after {
+    display: block;
+  }
+  &:focus-visible + .circle {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+  }
+  &:disabled + .circle {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+.circle {
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 1px solid $secondary-text;
+  border-radius: $radius-circle;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  &::after {
+    content: '';
+    display: none;
+    width: 8px;
+    height: 8px;
+    border-radius: $radius-circle;
+    background: $primary;
+  }
+}

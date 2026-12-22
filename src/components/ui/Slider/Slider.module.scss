@@ -1,0 +1,22 @@
+@use '../../../styles/variables' as *;
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+}
+.heading {
+  display: flex;
+  justify-content: space-between;
+  color: $text;
+  font-family: $font-sans;
+  font-size: $text-sm;
+}
+.root {
+  width: 100%;
+  accent-color: $primary;
+  cursor: pointer;
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}

@@ -1,0 +1,31 @@
+@use '../../../styles/variables' as *;
+.root {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: $radius-circle;
+  object-fit: cover;
+  background: $secondary-bg;
+  color: $text;
+  font-family: $font-sans;
+  font-weight: $font-medium;
+}
+.sm {
+  width: 28px;
+  height: 28px;
+  font-size: $text-xs;
+}
+.md {
+  width: 40px;
+  height: 40px;
+  font-size: $text-sm;
+}
+.lg {
+  width: 56px;
+  height: 56px;
+  font-size: $text-lg;
+}
+.fallback {
+  border: 1px solid $secondary-text;
+}

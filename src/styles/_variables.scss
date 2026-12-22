@@ -1,42 +1,164 @@
-// ---- Цвета ----
-$primary: #222;
-$on-primary: #fff;
-$danger: #ef4444;
-$success: #22c55e;
-$warning: #f59e0b;
+// ---- Основные цвета ----
+$white: #ffffff;
+$black: #000000;
 
-$text: $primary;
-$bg: #efefee;
-$secondary-bg: #f0f0f0;
-$secondary-text: #333;
+// ---- Primary ----
+$primary-50: #edeffe;
+$primary-100: #c8cefc;
+$primary-200: #aeb6fb;
+$primary-300: #8895f9;
+$primary-400: #7181f8;
+$primary-500: #4e61f6; // обновлено по Figma (было #4f5ff7)
+$primary-600: #4758e0;
+$primary-700: #3745af;
+$primary-800: #2b3587;
+$primary-900: #212967;
+
+// ---- Серые цвета (Grey в Figma) ----
+$gray-50: #f9fafb;
+$gray-100: #f3f4f6; // обновлено по Figma (было #e8e9ee)
+$gray-200: #e5e7ea;
+$gray-300: #d2d5db;
+$gray-400: #9ea2ae; // обновлено по Figma (было #b4b6c0)
+$gray-500: #6d717f;
+$gray-600: #4d5461;
+$gray-700: #394050;
+$gray-800: #212936;
+$gray-900: #131927;
+
+// ---- Green / Success ----
+$green-50: #ecf8ef;
+$green-100: #c5e9cd;
+$green-200: #a9deb4;
+$green-300: #81cf92;
+$green-400: #69c57d;
+$green-500: #43b75d;
+$green-600: #3da755;
+$green-700: #308242;
+$green-800: #256533;
+$green-900: #1c4d27;
+
+// ---- Red / Danger ----
+$red-50: #fdecec;
+$red-100: #fac5c3;
+$red-200: #f7a9a7;
+$red-300: #f4827e;
+$red-400: #f16965;
+$red-500: #ee443f;
+$red-600: #d93e39;
+$red-700: #a9302d;
+$red-800: #832523;
+$red-900: #641d1a;
+$danger-600: $red-600;
+
+// ---- Yellow / Warning ----
+$yellow-50: #fff7e6;
+$yellow-100: #ffe5b0;
+$yellow-200: #ffd88a;
+$yellow-300: #ffc654;
+$yellow-400: #ffbb33;
+$yellow-500: #ffaa00;
+$yellow-600: #e89b00;
+$yellow-700: #b57900;
+$yellow-800: #8c5e00;
+$yellow-900: #6b4700;
+
+// ---- Blue / Info ----
+$blue-50: #e6f4ff;
+$blue-100: #b0deff;
+$blue-200: #8aceff;
+$blue-300: #54b8ff;
+$blue-400: #33aaff;
+$blue-500: #0095ff;
+$blue-600: #0088e8;
+$blue-700: #006ab5;
+$blue-800: #00528c;
+$blue-900: #003f6b;
+
+// ---- Black с прозрачностью (100% = $black) ----
+$black-90: rgba($black, 0.9);
+$black-80: rgba($black, 0.8);
+$black-70: rgba($black, 0.7);
+$black-60: rgba($black, 0.6);
+$black-50: rgba($black, 0.5);
+$black-40: rgba($black, 0.4);
+$black-30: rgba($black, 0.3);
+$black-20: rgba($black, 0.2);
+$black-10: rgba($black, 0.1);
+
+// ---- White с прозрачностью (100% = $white) ----
+$white-90: rgba($white, 0.9);
+$white-80: rgba($white, 0.8);
+$white-70: rgba($white, 0.7);
+$white-60: rgba($white, 0.6);
+$white-50: rgba($white, 0.5);
+$white-40: rgba($white, 0.4);
+$white-30: rgba($white, 0.3);
+$white-20: rgba($white, 0.2);
+$white-10: rgba($white, 0.1);
+
+$box-shadow: 0 4px 12px rgba($black, 0.15);
 
 // ---- Отступы ----
-$space-0: 0;
 $space-1: 4px;
 $space-2: 8px;
 $space-3: 12px;
 $space-4: 16px;
 $space-5: 20px;
 $space-6: 24px;
+$space-7: 28px;
 $space-8: 32px;
+$space-9: 36px;
+$space-10: 40px;
+$space-11: 44px;
+$space-12: 48px;
+$space-13: 52px;
+$space-14: 56px;
+$space-15: 60px;
+$space-16: 64px;
+$space-17: 68px;
+$space-18: 72px;
+$space-19: 76px;
+$space-20: 80px;
+$space-21: 84px;
+$space-22: 88px;
+$space-23: 92px;
+$space-24: 96px;
+$space-25: 100px;
+
+// ---- Дополнительные отступы ----
+$space-14px: 14px;
+$space-6px: 6px;
 
 // ---- Радиусы ----
 $radius-sm: 6px;
 $radius-md: 8px;
+$radius-12px: 12px;
 $radius-lg: 16px;
 $radius-circle: 50%;
 
 // ---- Типографика ----
-$font-sans: 'Beatrice', system-ui, sans-serif;
+$font-sans: 'Inter', system-ui, sans-serif;
 
-$text-2xs: 11px;
+$text-2xs: 8px;
 $text-xs: 12px;
-$text-sm: 14px;
-$text-md: 15px;
-$text-lg: 16px;
-$text-xl: 20px;
-$text-2xl: 24px;
-$text-3xl: 32px;
+$text-sm: 16px;
+$text-md: 20px;
+$text-lg: 24px;
+$text-xl: 28px;
+$text-2xl: 32px;
+$text-3xl: 40px;
+$text-4xl: 48px;
+$text-5xl: 56px;
+$text-6xl: 64px;
+$text-7xl: 72px;
+$text-8xl: 80px;
+$text-9xl: 96px;
+
+// ---- Дополнительные размеры текста ----
+$text-10px: 10px;
+$text-14px: 14px;
+$text-18px: 18px;
 
 $font-regular: 400;
 $font-medium: 500;

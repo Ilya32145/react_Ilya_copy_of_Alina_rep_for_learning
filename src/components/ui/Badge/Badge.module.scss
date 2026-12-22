@@ -1,0 +1,38 @@
+@use '../../../styles/variables' as *;
+.root {
+  display: inline-flex;
+  align-items: center;
+  border-radius: $radius-sm;
+  font-family: $font-sans;
+  font-weight: $font-medium;
+  line-height: $leading-tight;
+  white-space: nowrap;
+}
+.sm {
+  padding: $space-1 $space-2;
+  font-size: $text-xs;
+}
+.md {
+  padding: $space-1 $space-2;
+  font-size: $text-sm;
+}
+.primary {
+  background: $primary;
+  color: $on-primary;
+}
+.success {
+  background: $success;
+  color: $on-primary;
+}
+.warning {
+  background: $warning;
+  color: $primary;
+}
+.danger {
+  background: $danger;
+  color: $on-primary;
+}
+.neutral {
+  background: $secondary-bg;
+  color: $secondary-text;
+}
